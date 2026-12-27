@@ -2,6 +2,10 @@
 
 Each release of NoirEngine, newest first. Every commit to main is a release, and its message is the entry.
 
+## v0.0.375
+
+- `NOTICE` names Khoa D. Vo as the owner of the copyright.
+
 ## v0.0.374
 
 - `NAMES.md` says how others can use our names: anyone may say that a game is made with NoirEngine, and a changed version needs a name of its own.
