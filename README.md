@@ -124,3 +124,5 @@ If NoirEngine is useful to you, you can [sponsor its development on GitHub](http
 ## License
 
 Apache License, Version 2.0. Unless you explicitly state otherwise, any contribution you submit is licensed under the same terms, without any additional terms. What NoirEngine contains from others is in `THIRD-PARTY-NOTICES.md`.
+
+A changed version needs a name of its own, and [NAMES.md](NAMES.md) says how you can use ours.

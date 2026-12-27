@@ -2,6 +2,10 @@
 
 Each release of NoirEngine, newest first. Every commit to main is a release, and its message is the entry.
 
+## v0.0.374
+
+- `NAMES.md` says how others can use our names: anyone may say that a game is made with NoirEngine, and a changed version needs a name of its own.
+
 ## v0.0.373
 
 - The roadmap says that work on NoirEngine has paused, and what is still to measure. The page of the benchmark has the newest numbers, and the known issues are up to date.
