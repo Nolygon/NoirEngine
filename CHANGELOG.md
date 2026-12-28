@@ -2,6 +2,10 @@
 
 Each release of NoirEngine, newest first. Every commit to main is a release, and its message is the entry.
 
+## v0.0.376
+
+- The links point to https://github.com/kynthesis, where NoirEngine, Noira, Noi and Noice are now.
+
 ## v0.0.375
 
 - `NOTICE` names Khoa D. Vo as the owner of the copyright.
@@ -188,7 +192,7 @@ Each release of NoirEngine, newest first. Every commit to main is a release, and
 
 ## v0.0.344
 
-- Games without the Rust engine can have a window now, on Windows. [Noice](https://github.com/Noiraverse/Noice) opens it, draws sprites, tiles, texts, lines, rings, pictures and fades, and plays sounds and music. The keys, the mouse and menus with buttons, sliders, lists and text fields work there too. [How to build one](docs/testing.md#games-without-the-rust-engine).
+- Games without the Rust engine can have a window now, on Windows. [Noice](https://github.com/kynthesis/Noice) opens it, draws sprites, tiles, texts, lines, rings, pictures and fades, and plays sounds and music. The keys, the mouse and menus with buttons, sliders, lists and text fields work there too. [How to build one](docs/testing.md#games-without-the-rust-engine).
 - 2D physics is written in Noira for those games: boxes, balls, bounces, joints, tile maps, platforms to jump through, groups, lifts, rays and eyes. `pong`, `breakout`, `climb` and `sneak` play their recordings to the end without the Rust engine.
 - Things land in slightly different places than with the Rust engine's physics, so a recording of a game with bodies only fits the engine that made it. The tests have new ones for those four games.
 - 1,000 boxes that fall on a pile take 107 ms for the first 60 frames, and 150 ms with the Rust engine. Once they rest, it's the other way round: 600 frames take about 1.4 s, and 0.37 s with the Rust engine, which lets resting boxes sleep.
@@ -234,7 +238,7 @@ Each release of NoirEngine, newest first. Every commit to main is a release, and
 
 ## v0.0.335
 
-- `noir projects` no longer uses SDL. Its window comes from [Noice](https://github.com/Noiraverse/Noice) 0.1.0, which opens it through Win32 and draws it with the processor or Vulkan. So nothing is downloaded for it, and there is no `SDL3.dll` beside it. The list of games stays as it was.
+- `noir projects` no longer uses SDL. Its window comes from [Noice](https://github.com/kynthesis/Noice) 0.1.0, which opens it through Win32 and draws it with the processor or Vulkan. So nothing is downloaded for it, and there is no `SDL3.dll` beside it. The list of games stays as it was.
 - `noir projects` only works on Windows for now, because Noice has no windows on Linux and Macs yet. It never got far there: on Linux, only its tests without a window had run.
 - On an i7-14700K, that window shows in 17 ms instead of 115, and takes 22 MB of memory of its own instead of 69. The first `noir projects` after an update takes longer, because it builds the program: 7 seconds instead of 0.1.
 - Rules are built with Noira 0.3.0 instead of 0.2.22. Recordings play as before. Games run as fast as before: a whole frame of `chase` takes 0.54 ms and one of `horde` 0.49, both within 1% of 0.0.334, in a 1920 x 1080 window with the processor's own Intel UHD 770.
@@ -947,7 +951,7 @@ Each release of NoirEngine, newest first. Every commit to main is a release, and
 
 ## v0.0.200
 
-- `noir` keeps Noira's compiler in the folder of [Noi](https://github.com/Noiraverse/Noi), Noira's package manager, and uses the one that Noi downloaded if it is there. The SHA-256 is still checked each time. The old copy in `NoirEngine` in your cache folder isn't used any more, so you can delete it.
+- `noir` keeps Noira's compiler in the folder of [Noi](https://github.com/kynthesis/Noi), Noira's package manager, and uses the one that Noi downloaded if it is there. The SHA-256 is still checked each time. The old copy in `NoirEngine` in your cache folder isn't used any more, so you can delete it.
 - If a game's folder has a `noi.txt` that names another Noira than the one NoirEngine uses, `noir` stops and shows both versions.
 - A `noir` without its source says how to get it when a command needs it.
 
@@ -1191,7 +1195,7 @@ The engine stores components in a new way, so games with many things run faster.
 
 ## v0.0.150
 
-Games can have their rules in [Noira](https://github.com/Noiraverse/Noira) instead of Rust ([docs](docs/noira.md)). State hashes and replays don't change.
+Games can have their rules in [Noira](https://github.com/kynthesis/Noira) instead of Rust ([docs](docs/noira.md)). State hashes and replays don't change.
 
 - `noir run` plays by the `main.noira` next to a game's scene. The rules can use every engine component, and drawing, sound, physics, input and replays work as in a Rust game.
 - An edit to the rules or the scene reaches the running game as you save it, and the game goes on from where it was. Games without a `main.noira` still start over when their scene changes.
@@ -1201,7 +1205,7 @@ Games can have their rules in [Noira](https://github.com/Noiraverse/Noira) inste
 
 ## v0.0.149
 
-Groundwork for games whose rules are written in [Noira](https://github.com/Noiraverse/Noira). You can't run one yet. State hashes and replays don't change.
+Groundwork for games whose rules are written in [Noira](https://github.com/kynthesis/Noira). You can't run one yet. State hashes and replays don't change.
 
 - A game file can describe its own components, with no Rust type behind them. They load from scenes, go into saves and count in state hashes like any other. Each field's values sit together in one array.
 - Code can read and change any component's fields by name while a game runs, and gets a message when a value isn't allowed.

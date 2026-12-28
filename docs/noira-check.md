@@ -85,7 +85,7 @@ The folder has the game as one program, and its pictures, models, sounds and map
 
 ## Noira's version
 
-`noir` has one version of Noira inside. If the game's folder has a `noi.txt` from [Noi](https://github.com/Noiraverse/Noi), Noira's package manager, its line `noira VERSION` doesn't change which one is used.
+`noir` has one version of Noira inside. If the game's folder has a `noi.txt` from [Noi](https://github.com/kynthesis/Noi), Noira's package manager, its line `noira VERSION` doesn't change which one is used.
 
 ## Games from before 0.0.224
 

@@ -2,7 +2,7 @@
 
 This page is enough for a small game. Everything else is in parts, so [read only what you need](#where-the-rest-is).
 
-A game is a folder with two text files. `main.scene` says what is there, and `main.na` holds the rules, in the small language [Noira](https://github.com/Noiraverse/Noira). `noir` does the rest.
+A game is a folder with two text files. `main.scene` says what is there, and `main.na` holds the rules, in the small language [Noira](https://github.com/kynthesis/Noira). `noir` does the rest.
 
 ```sh
 noir new mygame              # a folder with both files

@@ -4,7 +4,7 @@ How to run, test and export games, and how the engine is built. The [README](../
 
 ## Start
 
-Download `noir.exe`, or `noir-linux` for Linux, from the [latest release](https://github.com/Noiraverse/NoirEngine/releases/latest). It is one file and needs nothing beside it. On Linux, call it `noir` and mark it as a program with `chmod +x noir`.
+Download `noir.exe`, or `noir-linux` for Linux, from the [latest release](https://github.com/kynthesis/NoirEngine/releases/latest). It is one file and needs nothing beside it. On Linux, call it `noir` and mark it as a program with `chmod +x noir`.
 
 ```sh
 noir new mygame              # a folder with main.scene and main.na
@@ -67,10 +67,10 @@ noir run --headless --scene mygame --replay script.txt --record run.txt
 
 ## Build it from source
 
-You need the version of [Noira](https://github.com/Noiraverse/Noira) that `noira.txt` names, with its commit and the SHA-256 of its files. On Windows, `bootstrap.bat` in Noira's repository builds it in a few seconds. With the path of the compiler in the environment variable `NOIRA`:
+You need the version of [Noira](https://github.com/kynthesis/Noira) that `noira.txt` names, with its commit and the SHA-256 of its files. On Windows, `bootstrap.bat` in Noira's repository builds it in a few seconds. With the path of the compiler in the environment variable `NOIRA`:
 
 ```sh
-git clone https://github.com/Noiraverse/NoirEngine
+git clone https://github.com/kynthesis/NoirEngine
 cd NoirEngine
 noira run engine/build.na            # build/noir.exe
 noira run tests/run.na               # all tests, in about a minute
@@ -81,7 +81,7 @@ noira run tests/run.na               # all tests, in about a minute
 ## Layout
 
 - `engine`: the engine and the tool. `noir*.na` are the tool. `game_scene.na`, `game_check.na` and `game_write.na` read a game, check it and write the program that plays it. The rest goes into that program: physics in 2D (`game_physics.na`) and 3D (`game_solids.na`, `game_joints.na`, `game_walker.na`), finding a way (`game_ground.na`), what a window draws (`game_window.na`, `game_letters.na`, `game_lights.na`, `game_space.na`, `game_figures.na`) and more. `game_host.na` is the window that `noir run` starts. It loads the rules of a game from a DLL and can take newer ones while it runs. An exported game has everything in one program. The first lines of each file say what it does.
-- `libraries/noice`: a copy of [Noice](https://github.com/Noiraverse/Noice), which opens the window through Win32, draws through Vulkan or with the processor, and plays sound. Change it there first.
+- `libraries/noice`: a copy of [Noice](https://github.com/kynthesis/Noice), which opens the window through Win32, draws through Vulkan or with the processor, and plays sound. Change it there first.
 - `manager`: the [project manager](../manager/README.md) that `noir projects` opens.
 - `examples`: small scenes and games, with recordings of games that are won.
 - `tests`: [how the engine is tested](testing.md).

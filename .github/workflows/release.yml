@@ -39,7 +39,7 @@ jobs:
           git init -q --object-format=sha256 noira
           cd noira
           git config core.autocrlf false
-          git fetch -q --depth 1 https://github.com/Noiraverse/Noira "$(sed -n 's/^  commit //p' ../noira.txt | tr -d '\r')"
+          git fetch -q --depth 1 https://github.com/kynthesis/Noira "$(sed -n 's/^  commit //p' ../noira.txt | tr -d '\r')"
           git checkout -q FETCH_HEAD
           cmd //c bootstrap.bat
           mkdir ../compiler

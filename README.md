@@ -2,7 +2,7 @@
 
 # NoirEngine
 
-An open-source, AI-first game engine for 2D and 3D games, written in [Noira](https://github.com/Noiraverse/Noira). It has no editor: an AI agent writes the game as plain text, a scene and its rules, runs it without a window, checks it with replays and state hashes, and exports it.
+An open-source, AI-first game engine for 2D and 3D games, written in [Noira](https://github.com/kynthesis/Noira). It has no editor: an AI agent writes the game as plain text, a scene and its rules, runs it without a window, checks it with replays and state hashes, and exports it.
 
 **Status:** early development. The API will change.
 
@@ -83,7 +83,7 @@ A game is a folder: a text `main.scene` plus, if it needs rules of its own, a `m
 
 ## Quick start
 
-Download `noir.exe` from the [latest release](https://github.com/Noiraverse/NoirEngine/releases/latest), or `noir-linux` for Linux. In a terminal in the folder with the file, write `.\noir.exe` instead of `noir`. Then make a game and play it:
+Download `noir.exe` from the [latest release](https://github.com/kynthesis/NoirEngine/releases/latest), or `noir-linux` for Linux. In a terminal in the folder with the file, write `.\noir.exe` instead of `noir`. Then make a game and play it:
 
 ```sh
 noir new mygame              # a folder with main.scene and main.na

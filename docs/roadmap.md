@@ -2,7 +2,7 @@
 
 The open bugs are on the [known issues](known-issues.md) page. Plans change, and each step is in the [changelog](../CHANGELOG.md) when it's done.
 
-Since v0.0.356 the whole engine is written in [Noira](https://github.com/Noiraverse/Noira) and draws with [Noice](https://github.com/Noiraverse/Noice). It can't do everything yet that the engine in Rust could. Work on NoirEngine has paused since v0.0.373, on 26 December 2026, because Noira, Noice and Norizon come first. This is the order of work after that:
+Since v0.0.356 the whole engine is written in [Noira](https://github.com/kynthesis/Noira) and draws with [Noice](https://github.com/kynthesis/Noice). It can't do everything yet that the engine in Rust could. Work on NoirEngine has paused since v0.0.373, on 26 December 2026, because Noira, Noice and Norizon come first. This is the order of work after that:
 
 1. **Changes while a game runs.** Saving a file builds the whole game again and starts it from the beginning. Only its rules should be built, and the score and the level should stay.
 2. **Drawing.** Pictures for bumps, metal and glow on models, skies from a picture, and models with three kinds of packing. A test should compare what a window shows.
