@@ -2,6 +2,10 @@
 
 Each release of NoirEngine, newest first. Every commit to main is a release, and its message is the entry.
 
+## v0.0.377
+
+- Noiraverse is now called Nolygon.
+
 ## v0.0.376
 
 - The links point to https://github.com/kynthesis, where NoirEngine, Noira, Noi and Noice are now.
@@ -889,7 +893,7 @@ Each release of NoirEngine, newest first. Every commit to main is a release, and
 
 ## v0.0.212
 
-- NoirEngine moved to https://github.com/Noiraverse/NoirEngine, together with Noira, Noi and Noice. `noir` downloads Noira and the web player from there.
+- NoirEngine moved to https://github.com/Nolygon/NoirEngine, together with Noira, Noi and Noice. `noir` downloads Noira and the web player from there.
 - NoirEngine uses Noira 0.1.36, so games can have several files and use libraries without setting `NOIRA_COMPILER`. docs/noira.md describes how.
 - `noir new NAME --noira` begins the game with `noira 2`. For a game that is the same as `noira 1`.
 
