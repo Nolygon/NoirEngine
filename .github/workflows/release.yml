@@ -18,13 +18,7 @@ jobs:
       run:
         shell: bash
     steps:
-      # actions/checkout cannot fetch SHA-256 object names, which this repository uses.
-      - name: Check out
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          git fetch -q --depth 1 origin "$GITHUB_SHA" || git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
+      - uses: actions/checkout@v7
 
       - name: Look for it
         id: kept
@@ -33,14 +27,38 @@ jobs:
           path: compiler
           key: noira-${{ hashFiles('noira.txt') }}
 
+      - name: Find its version
+        id: version
+        run: |
+          # Noira's files have to keep their bytes.
+          git config --global core.autocrlf false
+          echo "commit=$(sed -n 's/^  commit //p' noira.txt | tr -d '\r')" >> "$GITHUB_OUTPUT"
+
+      # Noira is private, so this needs the secret NOIRA_TOKEN: a token that can only read Noira.
+      - name: Get its source
+        if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: Nolygon/Noira
+          ref: ${{ steps.version.outputs.commit }}
+          token: ${{ secrets.NOIRA_TOKEN }}
+          persist-credentials: false
+          path: noira
+
+      - name: Get the old release that it starts from
+        if: steps.kept.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.NOIRA_TOKEN }}
+        run: |
+          version=$(sed -n 's/^version=//p' noira/stage0 | tr -d '\r')
+          mkdir -p noira/build/stage0
+          gh release download "compiler-v$version" --repo Nolygon/Noira --pattern noira.exe --output "noira/build/stage0/noira-$version.exe"
+
+      # bootstrap.bat checks the SHA-256 of the old release before it runs it.
       - name: Build it
         if: steps.kept.outputs.cache-hit != 'true'
         run: |
-          git init -q --object-format=sha256 noira
           cd noira
-          git config core.autocrlf false
-          git fetch -q --depth 1 https://github.com/kynthesis/Noira "$(sed -n 's/^  commit //p' ../noira.txt | tr -d '\r')"
-          git checkout -q FETCH_HEAD
           cmd //c bootstrap.bat
           mkdir ../compiler
           cp build/bootstrap/stage2.exe ../compiler/noira.exe
@@ -63,13 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # actions/checkout cannot fetch SHA-256 object names, which this repository uses.
-      - name: Check out
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          git fetch -q --depth 1 origin "$GITHUB_SHA" || git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
+      - uses: actions/checkout@v7
 
       - uses: actions/download-artifact@v8
         with:
