@@ -39,32 +39,19 @@ jobs:
           path: compiler
           key: noira-${{ hashFiles('noira.txt') }}
 
-      - name: Find its version
-        id: version
-        run: |
-          # Noira's files have to keep their bytes.
-          git config --global core.autocrlf false
-          echo "commit=$(sed -n 's/^  commit //p' noira.txt | tr -d '\r')" >> "$GITHUB_OUTPUT"
-
-      # Noira is private, so this needs the secret NOIRA_TOKEN: a token that can only read Noira.
-      - name: Get its source
-        if: steps.kept.outputs.cache-hit != 'true'
-        uses: actions/checkout@v7
-        with:
-          repository: Nolygon/Noira
-          ref: ${{ steps.version.outputs.commit }}
-          token: ${{ secrets.NOIRA_TOKEN }}
-          persist-credentials: false
-          path: noira
-
-      - name: Get the old release that it starts from
+      # Noira is private, so this needs the secret NOIRA_TOKEN. Only this step gets it, and nothing keeps it.
+      - name: Get its source and the old release that it starts from
         if: steps.kept.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ secrets.NOIRA_TOKEN }}
         run: |
-          version=$(sed -n 's/^version=//p' noira/stage0 | tr -d '\r')
-          mkdir -p noira/build/stage0
-          gh release download "compiler-v$version" --repo Nolygon/Noira --pattern noira.exe --output "noira/build/stage0/noira-$version.exe"
+          # Noira's files have to keep their bytes.
+          git -c credential.helper= -c credential.helper='!gh auth git-credential' clone -q -n -c core.autocrlf=false https://github.com/Nolygon/Noira noira
+          cd noira
+          git checkout -q "$(sed -n 's/^  commit //p' ../noira.txt | tr -d '\r')"
+          version=$(sed -n 's/^version=//p' stage0 | tr -d '\r')
+          mkdir -p build/stage0
+          gh release download "compiler-v$version" --repo Nolygon/Noira --pattern noira.exe --output "build/stage0/noira-$version.exe"
 
       # bootstrap.bat checks the SHA-256 of the old release before it runs it.
       - name: Build it
