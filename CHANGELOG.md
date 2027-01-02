@@ -2,6 +2,10 @@
 
 Each release of NoirEngine, newest first. Every commit to main is a release, and its message is the entry.
 
+## v0.0.382
+
+- The checks on GitHub get Noira without a secret, now that it's public.
+
 ## v0.0.381
 
 - The checks on GitHub give the token for Noira only to the step that downloads it.

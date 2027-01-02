@@ -39,14 +39,14 @@ jobs:
           path: compiler
           key: noira-${{ hashFiles('noira.txt') }}
 
-      # Noira is private, so this needs the secret NOIRA_TOKEN. Only this step gets it, and nothing keeps it.
       - name: Get its source and the old release that it starts from
         if: steps.kept.outputs.cache-hit != 'true'
         env:
-          GH_TOKEN: ${{ secrets.NOIRA_TOKEN }}
+          # gh wants a token, also for what anyone can read.
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Noira's files have to keep their bytes.
-          git -c credential.helper= -c credential.helper='!gh auth git-credential' clone -q -n -c core.autocrlf=false https://github.com/Nolygon/Noira noira
+          git clone -q -n -c core.autocrlf=false https://github.com/Nolygon/Noira noira
           cd noira
           git checkout -q "$(sed -n 's/^  commit //p' ../noira.txt | tr -d '\r')"
           version=$(sed -n 's/^version=//p' stage0 | tr -d '\r')
