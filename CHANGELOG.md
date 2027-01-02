@@ -2,6 +2,10 @@
 
 Each release of NoirEngine, newest first. Every commit to main is a release, and its message is the entry.
 
+## v0.0.379
+
+- A window that opens where it was the last time keeps its title bar on the screen.
+
 ## v0.0.377
 
 - Noiraverse is now called Nolygon.
